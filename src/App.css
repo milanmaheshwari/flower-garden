@@ -1,0 +1,103 @@
+.app {
+  width: 100vw;
+  height: 100vh;
+  background-color: #000000;
+  position: relative;
+  cursor: crosshair;
+  overflow: hidden;
+}
+
+.flower-canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.flower-count {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #FFFFFF;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 8px 16px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Click ripple effect */
+@keyframes ripple {
+  0% {
+    r: 0;
+    opacity: 0.6;
+  }
+  100% {
+    r: 30;
+    opacity: 0;
+  }
+}
+
+.ripple {
+  animation: ripple 0.4s ease-out;
+}
+
+.instruction-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: #FFFFFF;
+  z-index: 10;
+  pointer-events: none;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.message-container {
+  position: absolute;
+  top: 75%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  pointer-events: none;
+  animation: messageAppear 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@font-face {
+  font-family: 'Avigea';
+  src: url('/fonts/Avigea-Regular.ttf') format('truetype'),
+       url('/fonts/Avigea-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+.message-text {
+  font-family: 'Avigea', serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: #FF6B9D;
+  text-align: center;
+  letter-spacing: 0px;
+  text-shadow: 0 2px 8px rgba(255, 107, 157, 0.3);
+  white-space: nowrap;
+}
+
+@keyframes messageAppear {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
